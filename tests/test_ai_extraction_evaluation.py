@@ -1,6 +1,13 @@
+import os
 import pytest
 from utils.ai_evaluator import evaluate_extraction, evaluate_dataset
 from agent.invoice_extractor import extract_invoice
+
+
+pytestmark = pytest.mark.skipif(
+    os.getenv("RUN_REAL_OLLAMA_TESTS") != "1",
+    reason="Real Ollama evaluation tests require explicit opt-in"
+)
 
 
 INVOICE_DATASET = [
